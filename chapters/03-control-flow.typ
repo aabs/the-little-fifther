@@ -6,14 +6,14 @@
 
 #import "shared.typ": Frame
 
-#Frame(16, [
-Do we branch?
+#Frame([
+How does a Fifth program choose between two different paths at runtime?
 ], [
 Yes: `if/else` blocks with parentheses and braces.
 ])
 
-#Frame(17, [
-An example?
+#Frame([
+What does a realistic branch look like in the kitchen domain?
 ], [
 ```
 if (flourGrams > 0) {
@@ -24,15 +24,39 @@ if (flourGrams > 0) {
 ```
 ])
 
-#Frame(18, [
-Do we loop?
+#Frame([
+How do we repeat work while a condition remains true?
 ], [
 `while (cond) { ... }`
 ])
 
-#Frame(19, [
-When do we stop?
+#Frame([
+What actually causes a `while` loop to stop, and why is that important?
 ], [
-When the condition becomes `false`. Or when the timer says dinner is ready.
+The loop stops when its condition becomes `false`. Good loop design means each iteration moves state toward that point.
+])
+
+#Frame([
+Can we model inventory consumption with a loop that clearly terminates?
+], [
+```
+bags: int = 3;
+while (bags > 0) {
+  print("Use one bag.");
+  bags = bags - 1;
+}
+```
+])
+
+#Frame([
+How can conditionals and loops work together in one coherent flow?
+], [
+Use `if/else` inside loops to branch per item, or use a loop inside one branch to process a subset of data. Control flow composes from small pieces.
+])
+
+#Frame([
+Why master control flow before learning Fifth-specific graph features?
+], [
+Queries and graph updates still depend on standard program decisions: when to run, when to retry, and when to stop. Strong control flow keeps graph logic predictable.
 ])
 

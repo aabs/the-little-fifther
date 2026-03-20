@@ -6,67 +6,83 @@
 
 #import "shared.typ": Frame
 
-#Frame(6, [
-What is the simplest thing?
+#Frame([
+What is the smallest useful unit of meaning in a Fifth program?
 ], [
-A value: `int`, `long`, `float`, `double`, `bool`, `string`.
+A value. Fifth starts with familiar scalar types like `int`, `long`, `float`, `double`, `bool`, and `string`.
 ])
 
-#Frame(7, [
-How do we bind a value?
+#Frame([
+How do we give a value a name so we can reuse it in later expressions?
 ], [
-`a: int = 5;`  or declare first then assign: `a: int; a = 5;`.
+Use a typed binding: `a: int = 5;`. You can also declare then assign later: `a: int; a = 5;`.
 ])
 
-#Frame(8, [
-Strings?
+#Frame([
+How are text values represented, and why do they matter in our kitchen examples?
 ], [
 `name: string = "flour";`  // Our kitchen theme begins.
 ])
 
-#Frame(9, [
-Arithmetic?
+#Frame([
+Which arithmetic operators does Fifth provide for numeric computation?
 ], [
 `+ - * / ** %`  with usual precedence. Division promotes as needed.
 ])
 
-#Frame(10, [
-Comparison?
+#Frame([
+How do we compare values when deciding between two branches of behavior?
 ], [
 `== != < <= > >=`  produce `bool`.
 ])
 
-#Frame(11, [
-Logic?
+#Frame([
+How do boolean operators let us combine multiple conditions into one decision?
 ], [
 `&& || ~` (xor) and unary `!`.
 ])
 
-#Frame(12, [
-Statements end?
+#Frame([
+How are statements separated, and what role does whitespace play?
 ], [
 Inside blocks use `;`. Whitespace is friendly where unambiguous.
 ])
 
-#Frame(13, [
-Comments?
+#Frame([
+How do we annotate code so future readers understand intent without changing behavior?
 ], [
 Use `//` for line comments.
 ])
 
-#Frame(14, [
-A tiny pantry number?
+#Frame([
+Can we write a complete numeric binding that will be reused in later chapters?
 ], [
 ```
 flourGrams: int = 500;
 ```
 ])
 
-#Frame(15, [
-And a name we can print?
+#Frame([
+Can we pair that numeric value with a string label for display and graph facts?
 ], [
 ```
 item: string = "flour";
 ```
+])
+
+#Frame([
+What does expression evaluation buy us before we even introduce functions?
+], [
+It lets us build derived values directly from existing names:
+```
+total: int = flourGrams + 200;
+enough: bool = total >= 600;
+```
+])
+
+#Frame([
+Why spend so much time on values before talking about graphs and queries?
+], [
+Because graph code is still code. If variable binding, operators, and boolean reasoning are clear, the knowledge-graph features become easier instead of mysterious.
 ])
 

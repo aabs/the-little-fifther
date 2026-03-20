@@ -6,14 +6,14 @@
 
 #import "shared.typ": Frame
 
-#Frame(26, [
-Why destructure?
+#Frame([
+Why is destructuring valuable when working with structured data like recipe items?
 ], [
 To bind the *inside* of a value directly in the parameter list or pattern.
 ])
 
-#Frame(27, [
-A pantry item?
+#Frame([
+What does destructuring look like in a real function that transforms an item?
 ], [
 ```
 scale(( { name, grams }): Item, factor: float): Item {
@@ -22,14 +22,14 @@ scale(( { name, grams }): Item, factor: float): Item {
 ```
 ])
 
-#Frame(28, [
-Lists?
+#Frame([
+How are homogeneous sequences represented when we need to process many values?
 ], [
 `xs: int [] = [1, 2, 3];`
 ])
 
-#Frame(29, [
-Comprehensions?
+#Frame([
+How do list comprehensions express mapping in a compact, readable form?
 ], [
 ```
 xs: int[] = [1,2,3];
@@ -37,11 +37,29 @@ doubles: int[] = [x * 2 for x in xs];
 ```
 ])
 
-#Frame(30, [
-Filter while mapping?
+#Frame([
+Can a comprehension both filter and project values in one pass?
 ], [
 ```
 heavy: string[] = [i for i in ["flour", "sugar", "salt"] if grams(i) > 100];
 ```
+])
+
+#Frame([
+What mental model helps when reading complex destructuring patterns?
+], [
+Read from outer shape to inner fields: first identify the container type, then each field binding. Treat the pattern as a map of where data is extracted.
+])
+
+#Frame([
+Why are lists and comprehensions especially useful before we query graph stores?
+], [
+They train the same thinking: iterate over collections, filter by conditions, and project only needed values. That mirrors how query results are consumed.
+])
+
+#Frame([
+How can we keep comprehension code understandable as logic grows?
+], [
+Keep each comprehension focused on one transformation goal. If conditions or projections become dense, split them into named helper functions.
 ])
 
