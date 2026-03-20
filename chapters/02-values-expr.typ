@@ -21,7 +21,10 @@ Use a typed binding: `a: int = 5;`. You can also declare then assign later: `a: 
 #Frame([
 How are text values represented, and why do they matter in our kitchen examples?
 ], [
-`name: string = "flour";`  // Our kitchen theme begins.
+The `string` type holds immutable text. Strings appear as ingredient names, labels, and literal objects in RDF facts.
+```
+name: string = "flour";
+```
 ])
 
 #Frame([
@@ -33,13 +36,19 @@ Which arithmetic operators does Fifth provide for numeric computation?
 #Frame([
 How do we compare values when deciding between two branches of behavior?
 ], [
-`== != < <= > >=`  produce `bool`.
+Comparison operators `==`, `!=`, `<`, `<=`, `>`, `>=` compare two values and produce a `bool`. They are the backbone of every conditional:
+```
+enough: bool = flourGrams >= 500;
+```
 ])
 
 #Frame([
 How do boolean operators let us combine multiple conditions into one decision?
 ], [
-`&& || ~` (xor) and unary `!`.
+`&&` (and), `||` (or), `~` (xor), and unary `!` (not) combine `bool` values. Compound conditions keep branching explicit:
+```
+canBake: bool = hasFlour && hasSugar;
+```
 ])
 
 #Frame([
@@ -51,7 +60,7 @@ Inside blocks use `;`. Whitespace is friendly where unambiguous.
 #Frame([
 How do we annotate code so future readers understand intent without changing behavior?
 ], [
-Use `//` for line comments.
+`//` starts a line comment that the compiler ignores. Good comments explain *why* code is structured the way it is, capturing domain decisions and edge cases that the code alone cannot express.
 ])
 
 #Frame([

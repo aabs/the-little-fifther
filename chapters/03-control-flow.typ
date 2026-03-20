@@ -9,7 +9,7 @@
 #Frame([
 How does a Fifth program choose between two different paths at runtime?
 ], [
-Yes: `if/else` blocks with parentheses and braces.
+With `if/else` blocks. The condition goes in parentheses, and each branch is wrapped in braces. The `else` clause is optional but good practice when a fallback action matters.
 ])
 
 #Frame([
@@ -27,7 +27,10 @@ if (flourGrams > 0) {
 #Frame([
 How do we repeat work while a condition remains true?
 ], [
-`while (cond) { ... }`
+A `while` loop re-evaluates its condition before each iteration and exits as soon as that condition is `false`. The pattern needs an initialiser before the loop and state that advances toward termination inside it:
+```
+while (bags > 0) { ... }
+```
 ])
 
 #Frame([

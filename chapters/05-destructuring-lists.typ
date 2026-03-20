@@ -9,7 +9,7 @@
 #Frame([
 Why is destructuring valuable when working with structured data like recipe items?
 ], [
-To bind the *inside* of a value directly in the parameter list or pattern.
+Destructuring pulls the *inner fields* of a structured value directly into scope without writing accessor calls everywhere. Instead of `item.Name` and `item.Grams` on every line, the pattern unpacks both in the function signature.
 ])
 
 #Frame([
@@ -25,7 +25,10 @@ scale(( { name, grams }): Item, factor: float): Item {
 #Frame([
 How are homogeneous sequences represented when we need to process many values?
 ], [
-`xs: int [] = [1, 2, 3];`
+Arrays are declared with `[]` appended to the element type, and initialised with `[ ]` literals. They let us collect related values — ingredient amounts, names, or steps — for uniform processing:
+```
+grams: float[] = [500.0, 200.0, 50.0];
+```
 ])
 
 #Frame([

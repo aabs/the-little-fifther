@@ -9,7 +9,7 @@
 #Frame([
 What is a function in Fifth, and why is it central to building larger programs?
 ], [
-A name, parameters, a return type *after* the parameter list, and a body.
+A function has a name, a parameter list, a return type written *after* the parameters, and a body in braces. Functions are the primary unit of reuse: they name a computation and let you call it with different arguments.
 ])
 
 #Frame([
@@ -25,7 +25,7 @@ add_one(i: int): int {
 #Frame([
 How does overloading let one concept have multiple implementations?
 ], [
-Multiple functions with same name but different parameter types/arity or *guards*.
+Declare multiple functions with the same name but different parameter types, arity, or guard constraints. The compiler selects the matching overload at each call site, keeping each implementation clean and focused.
 ])
 
 #Frame([
@@ -46,7 +46,7 @@ scale_amount(g: int): float { return 0.0; }
 #Frame([
 Why do guards make APIs easier to reason about as a codebase grows?
 ], [
-To express *preconditions* declaratively and pick the right implementation.
+Guards express *preconditions* directly on the function signature rather than burying them in body logic. Each overload covers exactly one valid input domain, making coverage explicit and eliminating defensive `if` chains from the implementation.
 ])
 
 #Frame([

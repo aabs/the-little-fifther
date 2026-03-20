@@ -9,7 +9,7 @@
 #Frame([
 How do classes help when scalar values are no longer enough to model our domain?
 ], [
-Yes—properties and methods in braces.
+Classes bundle related fields into a named, reusable type. Define properties and optional methods inside braces. This keeps domain concepts like `Item` or `Recipe` coherent as data structures grow more complex.
 ])
 
 #Frame([
@@ -34,7 +34,7 @@ flour: Item = new Item { Name = "flour", Grams = 500.0 };
 #Frame([
 Why do namespaces and aliases matter especially in graph-heavy programs?
 ], [
-Import with aliasing to shorten IRIs when doing RDF work.
+RDF IRIs like `http://www.w3.org/1999/02/22-rdf-syntax-ns#type` are globally unambiguous but very verbose in code. Namespace aliases give short, stable local names that keep triple code readable while preserving full global identity.
 ])
 
 #Frame([
