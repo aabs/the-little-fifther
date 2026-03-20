@@ -1,61 +1,91 @@
 #pagebreak()
 
-= 7 · Knowledge Graph Basics
+= 7 · RDF and Semantic Web Foundations
 
 #v(1.2em)
 
 #import "shared.typ": Frame
 
 #Frame([
-Which built-in Fifth concepts make knowledge-graph programming feel native instead of bolted on?
+Before any Fifth syntax, what is a knowledge graph in practical terms?
 ], [
-Yes: *graph*, *triple*, *store*, *query* are built-in primitives.
+A knowledge graph is a set of statements about things and their relationships. In RDF, each statement is a triple that can be connected to other triples, forming a graph.
 ])
 
 #Frame([
-What exactly is a triple, and why is it the atomic unit of graph knowledge?
+What are the three parts of an RDF triple, and what role does each part play?
 ], [
-A fact: `<subject, predicate, object>`.
+A triple has *subject*, *predicate*, and *object*. The subject is the thing we describe, the predicate is the relationship, and the object is the value or related thing.
 ])
 
 #Frame([
-How do we build a graph literal that captures multiple related kitchen facts?
+Why do RDF graphs use IRIs for resources instead of plain strings like "flour"?
 ], [
+IRIs provide globally stable identity. Strings are just text values, but IRIs let data from different systems refer to the same entity without naming collisions.
+])
+
+#Frame([
+What is the difference between a resource node and a literal in RDF?
+], [
+Resources are identified by IRIs and can appear in many relationships. Literals are data values like strings, numbers, or dates, and are typically used as objects.
+])
+
+#Frame([
+How do prefixes or namespace aliases make RDF readable without losing global identity?
+], [
+A prefix maps short names to full IRIs. For example, `k:Flour` can stand for `http://example.com/kitchen#Flour`, keeping graphs readable while preserving unique identifiers.
+])
+
+#Frame([
+How is RDF commonly written in text files before we discuss programming language embeddings?
+], [
+A common syntax is Turtle. It represents the same triple model with compact notation and prefixes.
 ```
-g: graph = @<
-  <"flour", "isIn", "pantry">;
-  <"flour", "grams", 500>;
->;
+@prefix k: <http://example.com/kitchen#> .
+k:Flour k:isIn k:Pantry .
+k:Flour k:grams 500 .
 ```
 ])
 
 #Frame([
-Why does Fifth use the `@< ... >` notation, and what does it signal to readers?
+How should we think about SPARQL when coming from SQL or list-processing backgrounds?
 ], [
-A *TriG literal* block—multi-line graph literal.
+Think in *graph patterns*. You describe what must be true in connected triples, leaving variables for unknown parts, and the engine binds matching values.
 ])
 
 #Frame([
-Where does graph data live when we need persistence beyond one program run?
+What is a triple store, and why does it matter beyond local examples?
 ], [
-A place to persist graphs: `myStore: store = sparql_store(<http://localhost:8080/graphdb>);`
+A triple store persists RDF data and exposes standard query/update interfaces. It allows multiple applications to share and query graph knowledge consistently.
 ])
 
 #Frame([
-How should we decide whether to keep data as plain values or elevate it to triples?
+What are named graphs, and when are they especially useful?
 ], [
-Use plain values for temporary computation. Use triples when relationships, provenance, or queryability across entities is important.
+Named graphs give subgraphs their own IRI identity. They help with provenance, versioning, bulk retrieval, access control, and metadata about data sources.
 ])
 
 #Frame([
-What is the learning milestone in this chapter before moving on?
+What does RDFS add on top of raw RDF triples?
 ], [
-You should be able to explain a triple, write a graph literal, and describe how a store differs from an in-memory variable.
+RDFS adds modeling vocabulary such as classes, properties, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, and `rdfs:range`.
 ])
 
 #Frame([
-How does this foundation prepare us for graph operators and querying?
+What does "semantics" mean here, and why do developers care about entailment?
 ], [
-Once facts are represented as triples in a graph, operators combine or refine those facts, and queries retrieve patterns from them.
+Semantics means rules can derive new facts from existing facts. With entailment, your answers can become richer over time as you add schema knowledge.
+])
+
+#Frame([
+Can you show a tiny entailment idea without diving into formal rule sets?
+], [
+If `k:Player rdfs:subClassOf k:Person` and `k:Alice rdf:type k:Player`, then we can infer `k:Alice rdf:type k:Person`.
+])
+
+#Frame([
+Now that the conceptual model is clear, what Fifth features map directly to this world?
+], [
+Fifth provides built-in `triple`, `graph`, `store`, and `query` constructs so you can encode these RDF concepts directly in programs.
 ])
 

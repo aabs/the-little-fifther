@@ -1,50 +1,90 @@
 #pagebreak()
 
-= 8 · Triples and Graph Operations
+= 8 · Fifth Syntax for RDF Graphs
 
 #v(1.2em)
 
 #import "shared.typ": Frame
 
 #Frame([
-How do we incrementally grow a graph when new facts arrive at runtime?
+How do we declare IRI namespaces in Fifth so triple resources are not written as raw strings?
 ], [
-`g += <"sugar", "grams", 200>;`
+Use aliases for vocabulary and domain IRIs:
+```
+alias k as <http://example.com/kitchen#>;
+alias rdf as <http://www.w3.org/1999/02/22-rdf-syntax-ns#>;
+alias rdfs as <http://www.w3.org/2000/01/rdf-schema#>;
+```
 ])
 
 #Frame([
-How can two graph fragments be composed into one larger knowledge view?
+What does one correctly formed triple look like when subject and predicate are IRIs?
 ], [
-`kitchen: graph = g + @< <"salt", "grams", 50>; >;`
+A resource-to-resource statement:
+```
+locationFact: triple = <k:Flour, k:isIn, k:Pantry>;
+```
 ])
 
 #Frame([
-What does persistence look like once we trust the graph state we built in memory?
+Can object values still be literals when that is what the fact means?
 ], [
-`myStore += kitchen;`  // Transparent persistence.
+Yes. RDF allows literal objects for data values:
+```
+quantityFact: triple = <k:Flour, k:grams, 500>;
+```
 ])
 
 #Frame([
-How do graph subtraction or difference operations help maintain clean knowledge?
+How do we build a small graph literal with IRIs and typed facts together?
 ], [
-Use graph operators as supported by the runtime; keep facts tidy.
+```
+kitchen: graph = @<
+  <k:Flour, rdf:type, k:Ingredient>;
+  <k:Flour, rdfs:label, "Flour">;
+  <k:Flour, k:isIn, k:Pantry>;
+  <k:Flour, k:grams, 500>;
+>;
+```
 ])
 
 #Frame([
-Why is it useful to think of graph operations as data algebra?
+How do we add more facts incrementally once the graph exists?
 ], [
-Because each operation has predictable meaning: add facts, combine sets, remove facts. This makes transformations easy to reason about and test.
+```
+kitchen += <k:Sugar, rdf:type, k:Ingredient>;
+kitchen += <k:Sugar, k:isIn, k:Pantry>;
+kitchen += <k:Sugar, k:grams, 200>;
+```
 ])
 
 #Frame([
-What practical workflow should we follow when mutating graphs in production code?
+How can graph composition keep data-building code modular?
 ], [
-Build in-memory, validate assumptions, then persist to store. This minimizes accidental bad writes and makes debugging simpler.
+Build focused subgraphs, then merge:
+```
+inventory: graph = @< <k:Salt, k:grams, 50>; >;
+kitchen = kitchen + inventory;
+```
 ])
 
 #Frame([
-What should a reader be able to do before moving to query literals?
+Where does persistence fit once our in-memory graph looks correct?
 ], [
-Add triples, merge graphs, and persist final results confidently so query behavior reflects intentional data shape.
+Persist to a store after validation:
+`myStore += kitchen;`
+This separates local shaping of data from remote writes.
+])
+
+#Frame([
+How do named-graph ideas influence how we structure Fifth graph workflows?
+], [
+Keep cohesive fact sets grouped by purpose or source (inventory import, recipe authoring, inferred facts). That makes provenance and retrieval clearer.
+])
+
+#Frame([
+What common mistake are we now explicitly avoiding in all examples?
+], [
+Using plain strings as RDF resources. Entity nodes and predicates should be IRIs (often via aliases), while literals are reserved for data values.
 ])
 

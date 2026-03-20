@@ -28,24 +28,35 @@ What does an end-to-end example look like that creates data, persists it, and qu
 myStore: store = sparql_store(<http://localhost:8080/graphdb>);
 
 kitchen: graph = @<
-  <"flour", "grams", 500> ;
-  <"sugar", "grams", 200> ;
-  <"salt",  "grams", 50> ;
-  <"flour", "isIn", "pantry"> ;
-  <"sugar", "isIn", "pantry"> ;
+  <x:Flour, rdf:type, x:Ingredient> ;
+  <x:Sugar, rdf:type, x:Ingredient> ;
+  <x:Salt, rdf:type, x:Ingredient> ;
+  <x:Water, rdf:type, x:Ingredient> ;
+  <x:Pantry, rdf:type, x:Location> ;
+
+  <x:Flour, x:grams, 500> ;
+  <x:Sugar, x:grams, 200> ;
+  <x:Salt, x:grams, 50> ;
+
+  <x:Flour, x:isIn, x:Pantry> ;
+  <x:Sugar, x:isIn, x:Pantry> ;
 > ;
 
 recipe: graph = @<
-  <"bread", "needs", "flour"> ;
-  <"bread", "needs", "salt"> ;
-  <"bread", "needs", "water"> ;
+  <x:Bread, rdf:type, x:Recipe> ;
+  <x:Bread, x:needs, x:Flour> ;
+  <x:Bread, x:needs, x:Salt> ;
+  <x:Bread, x:needs, x:Water> ;
 > ;
 
 // persist
 myStore += kitchen + recipe;
 
 // ask: what does bread need?
-needs: query = ?< SELECT ?i WHERE { "bread" "needs" ?i } >;
+needs: query = ?<
+  PREFIX x: <http://example.com/kitchen#>
+  SELECT ?i WHERE { x:Bread x:needs ?i . }
+>;
 items = needs <- myStore;
 ```
 ])
